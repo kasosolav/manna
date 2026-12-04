@@ -5,6 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Manna, the one-button e-ink Bible reader</title>
 <meta name="description" content="Manna is a one-button e-ink Bible reader with the whole Bible built in. Install it on a Heltec Wireless Paper from your browser.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#141414">
+<link rel="canonical" href="https://kasosolav.github.io/manna/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Manna">
+<meta property="og:title" content="Manna, the one-button e-ink Bible reader">
+<meta property="og:description" content="The whole Bible on a quiet e-ink screen, with one button. Build your own and install it in one click.">
+<meta property="og:url" content="https://kasosolav.github.io/manna/">
+<meta property="og:image" content="https://kasosolav.github.io/manna/assets/og-manna.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Manna, a small e-ink reader in a clear case, showing the handwritten word Manna.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Manna, the one-button e-ink Bible reader">
+<meta name="twitter:description" content="The whole Bible on a quiet e-ink screen, with one button.">
+<meta name="twitter:image" content="https://kasosolav.github.io/manna/assets/og-manna.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
@@ -227,6 +244,21 @@ code { font-size: 0.95em; background: var(--color-paper-3); padding: 0.1em 0.35e
   .parts__row { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); }
   .parts__price { text-align: left; }
 }
+
+/* ---------- Build it ---------- */
+.build { counter-reset: b; border-top: var(--rule-hair) solid var(--color-rule-strong); }
+.build__step { counter-increment: b; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--space-xl); padding-block: var(--space-xl); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.build__step h3 { font-size: var(--text-xl); }
+.build__step h3::before { content: counter(b); display: block; font-size: var(--text-display); line-height: 1; margin-bottom: var(--space-sm); }
+.build__step p + p, .build__step p + ul, .build__step ul + p { margin-top: var(--space-sm); }
+.build__step ul { margin: var(--space-sm) 0 0; padding-left: var(--space-lg); }
+.build__warn { margin-top: var(--space-md); padding: var(--space-md) var(--space-lg); border-left: 3px solid var(--color-ink); background: var(--color-paper-2); }
+/* ---------- FAQ ---------- */
+.faq details { border-bottom: var(--rule-hair) solid var(--color-rule); padding-block: var(--space-lg); }
+.faq details:first-child { border-top: var(--rule-hair) solid var(--color-rule-strong); }
+.faq summary { cursor: pointer; font: 700 var(--text-lg)/1.3 var(--font-display); letter-spacing: -0.02em; color: var(--color-ink); list-style-position: outside; }
+.faq details p { margin-top: var(--space-sm); max-width: 62ch; }
+@media (max-width: 60rem) { .build__step { grid-template-columns: minmax(0, 1fr); gap: var(--space-sm); } }
 </style>
 </head>
 <body>
@@ -238,7 +270,8 @@ code { font-size: 0.95em; background: var(--color-paper-3); padding: 0.1em 0.35e
     <nav class="nav__links" aria-label="Main">
       <a href="#why">Why Manna</a>
       <a href="#parts">What to buy</a>
-      <a href="https://github.com/kasosolav/manna">GitHub</a>
+      <a href="#build">Build it</a>
+      <a href="#faq">FAQ</a>
       <a class="btn btn--primary" href="#install">Install Manna</a>
     </nav>
   </div>
@@ -368,6 +401,99 @@ code { font-size: 0.95em; background: var(--color-paper-3); padding: 0.1em 0.35e
         <div class="parts__row" data-reveal><strong>3D printed case</strong><span>5 parts, files on <a href="https://github.com/kasosolav/manna/tree/manna/case">GitHub</a>. Clear filament, orange button.</span><span class="parts__price">filament</span></div>
       </div>
       <p class="note" style="margin-top: var(--space-lg)">Check the battery's plug and wires before connecting: red must go to + on the board. The full guide is on <a href="https://github.com/kasosolav/manna">GitHub</a>.</p>
+    </div>
+  </section>
+
+  <!-- Build it, step by step -->
+  <section class="band" id="build" aria-labelledby="build-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="build-title" data-reveal>Build it, step by step.</h2>
+        <p data-reveal>No coding. An afternoon, a 3D printer, and maybe a soldering iron.</p>
+      </div>
+      <div class="build">
+        <div class="build__step" data-reveal>
+          <h3>Get the parts</h3>
+          <div><p>The board, a 583460 battery, a USB-C data cable and the printed case. See <a href="#parts">what to buy</a>.</p></div>
+        </div>
+        <div class="build__step" data-reveal>
+          <h3>Install Manna</h3>
+          <div><p>Plug the board in and use the <a href="#install">one-click installer</a>. It puts the program and the whole Bible on the board. Do this first: the board works on USB power, so you can try Manna before building anything.</p></div>
+        </div>
+        <div class="build__step" data-reveal>
+          <h3>Check the battery plug</h3>
+          <div>
+            <p>The board needs a <strong>JST-SH 1.25 mm</strong> 2-pin plug. Many batteries come with a bigger plug. A spare plug comes in the board's box.</p>
+            <ul>
+              <li>If your battery's plug fits, check that the <strong>red wire goes to +</strong> on the board, then plug it in.</li>
+              <li>If it doesn't fit, solder the spare plug onto the battery wires: red to red, black to black, one wire at a time, with heat-shrink over each joint. New to soldering? Start with the free <a href="https://mightyohm.com/blog/2011/04/soldering-is-easy-comic-book/">Soldering is Easy</a> comic.</li>
+            </ul>
+            <p class="build__warn"><strong>Never let the red and black wires touch.</strong> A LiPo battery is always on: a short circuit can make it very hot. Wrong polarity can destroy the board.</p>
+          </div>
+        </div>
+        <div class="build__step" data-reveal>
+          <h3>Print the case</h3>
+          <div>
+            <p>Print the five parts from the <a href="https://github.com/kasosolav/manna/tree/manna/case/V2.0">case files</a>: front housing, back housing, spacer plate, button plunger and button cap. The <code>.3mf</code> files open in Bambu Studio, PrusaSlicer, Cura and OrcaSlicer.</p>
+            <p>Clear filament with an orange button cap looks like the photos. No printer? A local print service can print the files for you.</p>
+          </div>
+        </div>
+        <div class="build__step" data-reveal>
+          <h3>Put it together</h3>
+          <div>
+            <p>Place the board and the battery in the case. Before closing it, check that the screen sits flat, the USB-C port lines up with its opening, and the button clicks. Then close the case.</p>
+            <p class="note">Assembly photos are coming soon.</p>
+          </div>
+        </div>
+        <div class="build__step" data-reveal>
+          <h3>Charge and read</h3>
+          <div><p>Charge it with USB-C. Press the button once: the Manna menu appears. Double click <strong>Bible</strong>, choose a book, a chapter and a verse, and read.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="faq-title" data-reveal>Questions.</h2>
+        <p data-reveal>Can't find your answer? Ask on <a href="https://github.com/kasosolav/manna/issues">GitHub</a>.</p>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Which Bible is on Manna?</summary>
+          <p>The World English Bible, British Edition: a modern English translation in the public domain. All 66 books, 31,098 verses, every verse exactly as published. Footnotes and section headings are left out.</p>
+        </details>
+        <details>
+          <summary>Can I add other books?</summary>
+          <p>Yes. In the menu, choose <strong>Upload</strong>: Manna makes its own WiFi (password <code>mannaread</code>). Join it with your phone or computer, open the address on the screen, and upload plain <code>.txt</code> files.</p>
+        </details>
+        <details>
+          <summary>Can I use another Bible translation or language?</summary>
+          <p>Manna comes with English. Other translations in USFM or USX format can be converted with the tool in the <a href="https://github.com/kasosolav/manna/tree/manna/tools">tools folder</a>, if the translation is public domain or you have permission. Right-to-left scripts like Arabic or Kurdish aren't supported yet.</p>
+        </details>
+        <details>
+          <summary>How long does the battery last?</summary>
+          <p>We haven't measured it yet, so we won't guess a number. Manna sleeps after two minutes without use, and the e-ink screen keeps showing the page without using any power.</p>
+        </details>
+        <details>
+          <summary>Does it need internet or WiFi?</summary>
+          <p>No. Manna works completely offline. WiFi only turns on when you choose Upload, and it turns off again with one click or after 15 minutes.</p>
+        </details>
+        <details>
+          <summary>My board says V1.1 on the back. Does it work?</summary>
+          <p>Manna is made for <strong>V1.2</strong>, and the installer is for V1.2. A V1.1 board needs one small change in the code and a build with Arduino IDE; the <a href="https://github.com/kasosolav/manna/blob/manna/docs/GUIDE.md">build guide</a> explains it.</p>
+        </details>
+        <details>
+          <summary>Will reinstalling delete my bookmarks?</summary>
+          <p>No. Installing replaces the program and the books. Your reading places and bookmarks stay, unless you choose to erase the device.</p>
+        </details>
+        <details>
+          <summary>Does it cost anything?</summary>
+          <p>The software and the Bible are free to install. You only buy the parts, about $25 to $30, plus the printed case.</p>
+        </details>
+      </div>
     </div>
   </section>
 </main>
