@@ -1,3 +1,23 @@
+# Manna: a one-button e-ink Bible reader
+
+<img src="manna/docs/images/device-sleep.jpg" alt="Manna e-ink Bible reader" width="560">
+
+**Manna** is a fork of [Paul Lagier's Pala One e-reader firmware](https://github.com/PaulLagier/pala-one-firmware), used with his permission. It turns the e-reader into a Bible reader:
+
+- the whole Bible built in (World English Bible, British Edition, public domain): 66 books, 31,098 verses
+- Bible → book → chapter → verse, picked from a number grid
+- a reading layout made for Scripture, with the reference (`John 3:16-17`) in the bottom bar
+- one button: click, double click, hold; 4 clicks to sleep
+- a handwritten "Manna" sleep screen
+
+👉 **Everything for Manna is in the [`manna`](manna) folder:** start with the [Manna README](manna/README.md) and the [build guide](manna/docs/GUIDE.md).
+
+Manna is based on Pala One **firmware 2.1** (the single-file version), not on the newer code below.
+
+---
+
+*The rest of this page is Paul Lagier's original Pala One README.*
+
 <img width="1892" height="1053" alt="palaOne" src="https://github.com/user-attachments/assets/0fdef5ba-eabd-4b71-9a0c-4c1dc78a4bee" />
 
 # pala-one-firmware

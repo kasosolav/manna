@@ -1,0 +1,2 @@
+fd214ce9faeb0930f1cf5ce5372301a15f470912849acdb81c7c7e1bb98e3b10 *manna-bible-webbe.bin
+c487ad75699ab621906fcb2e467172ef3b6091e323fd34a380c378c31c4623f5 *manna-firmware.bin
