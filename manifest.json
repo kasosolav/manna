@@ -1,0 +1,14 @@
+{
+  "name": "Manna",
+  "version": "1.0",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32-S3",
+      "parts": [
+        { "path": "firmware/manna-firmware.bin", "offset": 0 },
+        { "path": "firmware/manna-bible-webbe.bin", "offset": 2686976 }
+      ]
+    }
+  ]
+}

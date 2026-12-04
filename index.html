@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manna, the one-button e-ink Bible reader</title>
+<meta name="description" content="Manna is a one-button e-ink Bible reader with the whole Bible built in. Install it on a Heltec Wireless Paper from your browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<script type="module" src="https://unpkg.com/esp-web-tools@10.5.2/dist/web/install-button.js?module"></script>
+<style>
+/* Hallmark v2.0.0 · custom direction "Ink on e-paper" · genre editorial · black and white only · signature: the e-ink refresh, a real screen changing the way e-paper does · motion: refresh cycle, reveal-once, button press
+   critique: one idea per screen; the device and its real screens carry the page; scripture set in a book serif, everything else in one grotesk
+   waive 22 · ink and greys at zero chroma · an e-paper screen has no colour, so neither does the page */
+
+/* ---------- Tokens ---------- */
+:root {
+  --color-paper: oklch(99% 0 0);
+  --color-paper-2: oklch(96.5% 0 0);
+  --color-paper-3: oklch(93% 0 0);
+  --color-epaper: oklch(90% 0 0);          /* the grey-white of a real e-ink panel */
+  --color-ink: oklch(15% 0 0);
+  --color-ink-2: oklch(27% 0 0);
+  --color-muted: oklch(45% 0 0);
+  --color-rule: oklch(87% 0 0);
+  --color-rule-strong: oklch(15% 0 0);
+  --color-focus: oklch(15% 0 0);
+
+  --font-display: "Epilogue", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Epilogue", ui-sans-serif, system-ui, sans-serif;
+  --font-scripture: "Newsreader", ui-serif, Georgia, serif;
+
+  --text-xs: 0.8125rem; --text-sm: 0.9375rem; --text-md: 1.0625rem; --text-lg: 1.3125rem;
+  --text-xl: 1.75rem; --text-2xl: clamp(2rem, 1.4rem + 2.4vw, 3rem);
+  --text-display: clamp(2.75rem, 1.6rem + 5vw, 5.5rem);
+
+  --space-2xs: 0.25rem; --space-xs: 0.5rem; --space-sm: 0.75rem; --space-md: 1rem; --space-lg: 1.5rem;
+  --space-xl: 2.5rem; --space-2xl: 4rem; --space-3xl: clamp(5rem, 3rem + 6vw, 8rem);
+
+  --radius-control: 10px; --radius-card: 14px; --radius-pill: 999px; --rule-hair: 1px;
+  --tracking-display: -0.045em;
+  --container: 72rem; --gutter: clamp(1.25rem, 4vw, 2.5rem);
+
+  --dur-micro: 140ms; --dur-short: 240ms; --dur-long: 700ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--color-paper); color: var(--color-ink-2);
+  font: 400 var(--text-md)/1.6 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3 {
+  margin: 0; color: var(--color-ink); font-family: var(--font-display); font-weight: 700;
+  letter-spacing: var(--tracking-display); line-height: 1.02; overflow-wrap: break-word; min-width: 0;
+}
+p { margin: 0; }
+a { color: var(--color-ink); font-weight: 600; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; transition: none; }
+::selection { background: var(--color-ink); color: var(--color-paper); }
+.wrap { width: min(100% - 2 * var(--gutter), var(--container)); margin-inline: auto; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- Nav ---------- */
+.nav { border-bottom: var(--rule-hair) solid var(--color-rule-strong); }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); min-height: 4rem; }
+.wordmark { font: 700 var(--text-lg)/1 var(--font-display); letter-spacing: -0.03em; color: var(--color-ink); text-decoration: none; }
+.nav__links { display: flex; gap: var(--space-lg); align-items: center; font-size: var(--text-sm); }
+.nav__links a { font-weight: 400; text-decoration: none; }
+.nav__links a:hover { text-decoration: underline; }
+
+/* ---------- Controls ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs);
+  min-height: 48px; padding: 0 var(--space-lg); border-radius: var(--radius-control);
+  border: var(--rule-hair) solid var(--color-rule); background: var(--color-paper-2); color: var(--color-ink);
+  font: 600 var(--text-sm)/1 var(--font-body); text-decoration: none; cursor: pointer;
+  transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.btn:hover { border-color: var(--color-ink); }
+.btn:active { transform: translateY(1px) scale(0.98); }
+.btn--primary { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-paper); }
+.btn--primary:hover { background: var(--color-ink-2); }
+.btn[disabled] { opacity: 0.45; cursor: not-allowed; transform: none; }
+.tag { display: inline-flex; align-items: center; padding: var(--space-2xs) var(--space-sm); border-radius: var(--radius-pill); font-size: var(--text-xs); font-weight: 600; background: var(--color-paper-3); color: var(--color-ink); }
+.tag--on { background: var(--color-ink); color: var(--color-paper); }
+.tag--out { background: transparent; box-shadow: inset 0 0 0 var(--rule-hair) var(--color-rule); color: var(--color-muted); }
+
+/* ---------- Hero ---------- */
+.hero { padding-block: var(--space-2xl) var(--space-3xl); }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-xl); align-items: center; }
+.hero h1 { font-size: var(--text-display); }
+.hero__lead { margin-top: var(--space-lg); max-width: 26ch; font-size: var(--text-lg); line-height: 1.45; }
+.hero__actions { margin-top: var(--space-xl); display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+
+/* The device: the real photo, grey, with the real screens shown in its window */
+.device { margin: 0; }
+.device__frame { position: relative; }
+.device__photo { width: 100%; filter: grayscale(1) contrast(1.04); border-radius: var(--radius-card); }
+.device__screen {
+  position: absolute; left: 30.87%; top: 38.67%; width: 37.22%; height: 24.22%;
+  background: var(--color-epaper); overflow: hidden;
+}
+.device__screen img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  mix-blend-mode: multiply; opacity: 0;
+}
+.device__screen img.is-shown { opacity: 1; }
+/* e-ink full refresh: the panel goes black, then white, then the new page appears */
+.device__flash { position: absolute; inset: 0; background: var(--color-ink); opacity: 0; pointer-events: none; }
+.device__screen.is-refreshing .device__flash { animation: eink-refresh 520ms steps(1, end) both; }
+@keyframes eink-refresh {
+  0%   { opacity: 0; }
+  12%  { opacity: 1; background: var(--color-ink); }
+  42%  { opacity: 1; background: var(--color-epaper); }
+  64%  { opacity: 1; background: var(--color-ink); }
+  86%  { opacity: 0; }
+}
+.device figcaption { margin-top: var(--space-sm); font-size: var(--text-xs); color: var(--color-muted); }
+
+/* ---------- Sections ---------- */
+section { padding-block: var(--space-3xl); }
+.band { background: var(--color-paper-2); border-block: var(--rule-hair) solid var(--color-rule); }
+.band--ink { background: var(--color-ink); color: var(--color-paper-3); border: 0; }
+.band--ink h2, .band--ink h3 { color: var(--color-paper); }
+.section-head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-xl); align-items: end; margin-bottom: var(--space-2xl); }
+.section-head h2 { font-size: var(--text-2xl); }
+.section-head p { max-width: 46ch; }
+.note { font-size: var(--text-sm); color: var(--color-muted); }
+
+/* Scripture: the one place the book serif speaks */
+.verse { margin: 0; max-width: 34ch; font-family: var(--font-scripture); font-size: clamp(1.75rem, 1.2rem + 2.2vw, 2.9rem); line-height: 1.2; font-weight: 400; color: var(--color-paper); }
+.verse + .verse { margin-top: var(--space-2xl); }
+.verse cite { display: block; margin-top: var(--space-md); font: 400 var(--text-sm)/1.4 var(--font-body); color: var(--color-paper-3); }
+.why { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--space-xl); }
+.why h2 { font-size: var(--text-2xl); }
+.why__close { margin-top: var(--space-2xl); max-width: 40ch; font-size: var(--text-lg); color: var(--color-paper); }
+
+/* Swatches and type specimen */
+.swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: var(--space-md); }
+.swatch { border-top: var(--rule-hair) solid var(--color-rule-strong); padding-top: var(--space-sm); }
+.swatch__chip { height: 5.5rem; border-radius: var(--radius-control); box-shadow: inset 0 0 0 var(--rule-hair) var(--color-rule); }
+.swatch__name { margin-top: var(--space-sm); font-weight: 600; color: var(--color-ink); font-size: var(--text-sm); }
+.swatch__use { font-size: var(--text-xs); color: var(--color-muted); }
+.chip--paper { background: var(--color-paper); } .chip--paper-2 { background: var(--color-paper-2); }
+.chip--epaper { background: var(--color-epaper); } .chip--rule { background: var(--color-rule); }
+.chip--muted { background: var(--color-muted); } .chip--ink { background: var(--color-ink); }
+
+.specimen { border-top: var(--rule-hair) solid var(--color-rule-strong); }
+.specimen__row { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: var(--space-lg); padding-block: var(--space-lg); border-bottom: var(--rule-hair) solid var(--color-rule); align-items: baseline; }
+.specimen__label { font-size: var(--text-xs); color: var(--color-muted); }
+.t-display { font: 700 var(--text-display)/1 var(--font-display); letter-spacing: var(--tracking-display); color: var(--color-ink); }
+.t-heading { font: 700 var(--text-2xl)/1.05 var(--font-display); letter-spacing: var(--tracking-display); color: var(--color-ink); }
+.t-scripture { font: 400 var(--text-xl)/1.3 var(--font-scripture); color: var(--color-ink); }
+.t-body { max-width: 60ch; }
+
+.components { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-lg); }
+.well { background: var(--color-paper); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); padding: var(--space-lg); }
+.well h3 { font-size: var(--text-lg); letter-spacing: -0.02em; margin-bottom: var(--space-md); }
+.row { display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center; }
+
+/* One button: the press demo */
+.press { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule-strong); }
+.press__item { padding-top: var(--space-lg); }
+.press__key {
+  width: 4.5rem; height: 2.25rem; border-radius: 10px; background: var(--color-ink);
+  box-shadow: 0 6px 0 var(--color-ink-2); margin-bottom: var(--space-lg);
+}
+.press__item h3 { font-size: var(--text-xl); }
+.press__item p { margin-top: var(--space-xs); max-width: 26ch; }
+
+/* ---------- Footer ---------- */
+.foot { border-top: var(--rule-hair) solid var(--color-rule-strong); padding-block: var(--space-xl); font-size: var(--text-sm); }
+.foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-md); }
+
+/* ---------- Motion (all optional, the page is complete without it) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] { opacity: 0; transform: translateY(14px); transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out); }
+  .js [data-reveal].is-seen { opacity: 1; transform: none; }
+  .press__key { animation: key-press 2.4s var(--ease-out) infinite; }
+  .press__item:nth-child(2) .press__key { animation-name: key-double; }
+  .press__item:nth-child(3) .press__key { animation-name: key-hold; }
+  @keyframes key-press  { 0%, 30%, 100% { transform: none; box-shadow: 0 6px 0 var(--color-ink-2); } 12% { transform: translateY(5px); box-shadow: 0 1px 0 var(--color-ink-2); } }
+  @keyframes key-double { 0%, 34%, 100% { transform: none; box-shadow: 0 6px 0 var(--color-ink-2); } 8%, 24% { transform: translateY(5px); box-shadow: 0 1px 0 var(--color-ink-2); } 16% { transform: none; box-shadow: 0 6px 0 var(--color-ink-2); } }
+  @keyframes key-hold   { 0%, 70%, 100% { transform: none; box-shadow: 0 6px 0 var(--color-ink-2); } 10%, 60% { transform: translateY(5px); box-shadow: 0 1px 0 var(--color-ink-2); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .device__screen.is-refreshing .device__flash { animation: none; }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 60rem) {
+  .hero .wrap, .section-head, .why { grid-template-columns: minmax(0, 1fr); }
+  .components, .press { grid-template-columns: minmax(0, 1fr); }
+  .specimen__row { grid-template-columns: minmax(0, 1fr); gap: var(--space-xs); }
+  .nav__links a:not(.btn) { display: none; }
+}
+
+/* ---------- Install ---------- */
+.install { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-xl); align-items: start; }
+.install__cta { display: grid; gap: var(--space-md); justify-items: start; }
+.install__cta .btn { min-height: 56px; padding-inline: var(--space-xl); font-size: var(--text-md); }
+.install__warn { padding: var(--space-md) var(--space-lg); border: var(--rule-hair) solid var(--color-ink); border-radius: var(--radius-card); background: var(--color-paper); }
+.steps { margin: 0; padding: 0; list-style: none; counter-reset: s; border-top: var(--rule-hair) solid var(--color-rule-strong); }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: var(--space-md); padding-block: var(--space-md); border-bottom: var(--rule-hair) solid var(--color-rule); align-items: baseline; }
+.steps li::before { content: counter(s); font: 700 var(--text-xl)/1 var(--font-display); color: var(--color-ink); }
+.help { margin-top: var(--space-2xl); }
+.help details { border-bottom: var(--rule-hair) solid var(--color-rule); padding-block: var(--space-md); }
+.help details:first-child { border-top: var(--rule-hair) solid var(--color-rule-strong); }
+.help summary { cursor: pointer; font-weight: 600; color: var(--color-ink); }
+.help details p, .help details ul { margin-top: var(--space-sm); }
+.help ul { padding-left: var(--space-lg); }
+code { font-size: 0.95em; background: var(--color-paper-3); padding: 0.1em 0.35em; border-radius: 6px; }
+.parts { border-top: var(--rule-hair) solid var(--color-rule-strong); }
+.parts__row { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr) minmax(0, 2fr); gap: var(--space-lg); padding-block: var(--space-md); border-bottom: var(--rule-hair) solid var(--color-rule); align-items: baseline; }
+.parts__row strong { color: var(--color-ink); }
+.parts__price { text-align: right; font-weight: 600; color: var(--color-ink); }
+@media (max-width: 60rem) {
+  .install { grid-template-columns: minmax(0, 1fr); }
+  .parts__row { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); }
+  .parts__price { text-align: left; }
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js');</script>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="wordmark" href="#top">Manna</a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="#why">Why Manna</a>
+      <a href="#parts">What to buy</a>
+      <a href="https://github.com/kasosolav/manna">GitHub</a>
+      <a class="btn btn--primary" href="#install">Install Manna</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- Hero: headline, one sentence, actions, and the device refreshing through its real screens -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div>
+        <h1 id="hero-title">Daily bread, on paper.</h1>
+        <p class="hero__lead">The whole Bible on a quiet e‑ink screen, with one button.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#install">Install Manna</a>
+          <a class="btn" href="#button">See how it works</a>
+        </div>
+      </div>
+      <figure class="device">
+        <div class="device__frame">
+        <img class="device__photo" src="assets/device-sleep.jpg" width="1100" height="825" alt="The Manna reader: a small clear case with an e-ink screen and one button on top.">
+        <div class="device__screen" aria-hidden="true">
+          <img class="is-shown" src="assets/screen-sleep.png" alt="">
+          <img src="assets/screen-menu.png" alt="">
+          <img src="assets/screen-books.png" alt="">
+          <img src="assets/screen-chapters.png" alt="">
+          <img src="assets/screen-verse.png" alt="">
+          <span class="device__flash"></span>
+        </div>
+        </div>
+        <figcaption>Sleep screen, menu, books, chapter, reading: the real screens, changing the way e-paper does.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Why Manna: scripture in the book serif, on the one ink band -->
+  <section class="band band--ink" id="why" aria-labelledby="why-title">
+    <div class="wrap why">
+      <h2 id="why-title" data-reveal>Why the name Manna?</h2>
+      <div>
+        <blockquote class="verse" data-reveal>
+          Then the LORD said to Moses, “Behold, I will rain bread from the sky for you, and the people shall go out and gather a day’s portion every day …
+          <cite>Exodus 16:4 (WEBBE)</cite>
+        </blockquote>
+        <blockquote class="verse" data-reveal>
+          … man does not live by bread only, but man lives by every word that proceeds out of the LORD’s mouth.
+          <cite>Deuteronomy 8:3 (WEBBE)</cite>
+        </blockquote>
+        <p class="why__close" data-reveal>A small, quiet reader you pick up every day, with nothing on it but Scripture.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- One button -->
+  <section id="button" aria-labelledby="button-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="button-title" data-reveal>One button does everything.</h2>
+        <p data-reveal>No touch screen, no apps. Press it the way you need.</p>
+      </div>
+      <div class="press">
+        <div class="press__item" data-reveal><div class="press__key" aria-hidden="true"></div><h3>Click</h3><p>Next page, or the next book in the list.</p></div>
+        <div class="press__item" data-reveal><div class="press__key" aria-hidden="true"></div><h3>Double click</h3><p>Open a book, a chapter or a verse.</p></div>
+        <div class="press__item" data-reveal><div class="press__key" aria-hidden="true"></div><h3>Hold</h3><p>Save a bookmark, or scroll the list fast.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Install: one click with ESP Web Tools -->
+  <section class="band" id="install" aria-labelledby="install-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="install-title" data-reveal>Install Manna in one click.</h2>
+        <p data-reveal>Right from this page, in Chrome or Edge. Nothing to download.</p>
+      </div>
+      <div class="install">
+        <div class="install__cta">
+          <esp-web-install-button manifest="manifest.json">
+            <button class="btn btn--primary" slot="activate">Install Manna</button>
+            <div slot="unsupported" class="install__warn">
+              <strong>This browser can't install Manna.</strong>
+              <p>Open this page in <strong>Chrome</strong> or <strong>Edge</strong> on a computer. Phones, Safari and Firefox can't talk to the board.</p>
+            </div>
+            <div slot="not-allowed" class="install__warn">
+              <strong>Open this page over https.</strong>
+              <p>The installer only works on a secure page.</p>
+            </div>
+          </esp-web-install-button>
+          <p class="note">Manna v1.0: the program and the whole Bible, about 1 minute.</p>
+        </div>
+        <div>
+          <ol class="steps">
+            <li><p><strong>Plug the board into your computer</strong> with a USB-C <em>data</em> cable.</p></li>
+            <li><p>Click <strong>Install Manna</strong> and pick the board in the list (often called <code>CP2102</code> or <code>USB to UART</code>).</p></li>
+            <li><p>Click <strong>Install</strong>. On a first install, say yes to erasing the device.</p></li>
+            <li><p>When it's done, unplug and plug in the board. The Manna menu appears.</p></li>
+          </ol>
+          <div class="help">
+            <details>
+              <summary>The board doesn't appear in the list</summary>
+              <ul>
+                <li>Try another USB-C cable: some only charge.</li>
+                <li><strong>Windows:</strong> install the <a href="https://www.silabs.com/developer-tools/usb-to-uart-bridge-vcp-drivers">CP210x driver</a> (Downloads, then CP210x Windows Drivers, then right-click <code>silabser.inf</code> and choose Install), and plug the board in again.</li>
+                <li>Close other programs using the board, like Arduino's Serial Monitor.</li>
+              </ul>
+            </details>
+            <details>
+              <summary>Does it delete what's on the board?</summary>
+              <p>It replaces the program and all books. Reading places and bookmarks stay, unless you choose to erase the device.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What to buy -->
+  <section id="parts" aria-labelledby="parts-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="parts-title" data-reveal>What you need to buy.</h2>
+        <p data-reveal>About $25 to $30 for the parts, plus a 3D printed case. Prices change; check the shop.</p>
+      </div>
+      <div class="parts">
+        <div class="parts__row" data-reveal><strong>Heltec Wireless Paper (V1.2)</strong><span>ESP32-S3 board with a 2.13" e-ink screen. Any LoRa band.</span><span class="parts__price">about $17 to $20</span></div>
+        <div class="parts__row" data-reveal><strong>LiPo battery 583460</strong><span>3.7 V, about 1500 mAh, with a JST-SH 1.25 mm 2-pin plug.</span><span class="parts__price">about $5</span></div>
+        <div class="parts__row" data-reveal><strong>USB-C data cable</strong><span>One that carries data, not only charge.</span><span class="parts__price">about $3</span></div>
+        <div class="parts__row" data-reveal><strong>3D printed case</strong><span>5 parts, files on <a href="https://github.com/kasosolav/manna/tree/manna/case">GitHub</a>. Clear filament, orange button.</span><span class="parts__price">filament</span></div>
+      </div>
+      <p class="note" style="margin-top: var(--space-lg)">Check the battery's plug and wires before connecting: red must go to + on the board. The full guide is on <a href="https://github.com/kasosolav/manna">GitHub</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="wordmark">Manna</span>
+    <span class="note">Based on Paul Lagier's Pala One e-reader firmware, used with his permission. Scripture: World English Bible, British Edition, public domain. <a href="https://github.com/kasosolav/manna">Manna on GitHub</a></span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // Reveal once, as each part scrolls into view
+  var els = document.querySelectorAll('[data-reveal]');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-seen'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -12%' });
+    els.forEach(function (el) { io.observe(el); });
+  } else { els.forEach(function (el) { el.classList.add('is-seen'); }); }
+
+  // The device: step through the real screens with an e-ink refresh
+  var screen = document.querySelector('.device__screen');
+  var pages = screen.querySelectorAll('img');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var i = 0, busy = false;
+  function next() {
+    if (busy) return; busy = true;
+    var show = function () {
+      pages[i].classList.remove('is-shown');
+      i = (i + 1) % pages.length;
+      pages[i].classList.add('is-shown');
+    };
+    if (reduce) { show(); busy = false; return; }
+    screen.classList.remove('is-refreshing'); void screen.offsetWidth;
+    screen.classList.add('is-refreshing');
+    setTimeout(show, 300);                       // swap while the panel is dark
+    setTimeout(function () { busy = false; }, 560);
+  }
+  setInterval(next, 3600);
+  var demo = document.getElementById('refresh-demo');
+  if (demo) demo.addEventListener('click', next);
+})();
+</script>
+</body>
+</html>
