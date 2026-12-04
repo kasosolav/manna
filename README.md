@@ -10,6 +10,19 @@
 - one button: click, double click, hold; 4 clicks to sleep
 - a handwritten "Manna" sleep screen
 
+### 📸 Screens
+
+<table>
+<tr>
+<td align="center" width="50%"><img src="manna/docs/images/device-menu.jpg" alt="Main menu"><br><b>Main menu</b></td>
+<td align="center" width="50%"><img src="manna/docs/images/device-books.jpg" alt="Book list"><br><b>Books of the Bible</b></td>
+</tr>
+<tr>
+<td align="center"><img src="manna/docs/images/device-chapters.jpg" alt="Chapter grid"><br><b>Pick a chapter</b></td>
+<td align="center"><img src="manna/docs/images/device-verse.jpg" alt="Reading John 3:16"><br><b>Reading</b></td>
+</tr>
+</table>
+
 👉 **Everything for Manna is in the [`manna`](manna) folder:** start with the [Manna README](manna/README.md) and the [build guide](manna/docs/GUIDE.md).
 
 🛒 **What to buy:** the full parts and tools list is in [Everything you need to buy](manna/README.md#-everything-you-need-to-buy) (about $25–30 for the parts).
