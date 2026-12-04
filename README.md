@@ -13,7 +13,7 @@ The whole Bible on a small paper-like screen: no apps, no notifications, no dist
 ![Screen](https://img.shields.io/badge/screen-2.13%22%20e--ink-444)
 ![Status](https://img.shields.io/badge/status-working%20prototype-2f855a)
 
-**[⬇️ Download Manna v1.0](https://github.com/kasosolav/manna/releases/latest)** · [Screens](#-screens) · [Parts](#-everything-you-need-to-buy) · [Build it](#-build-it-in-5-steps) · [Buttons](#-one-button) · [Full guide](docs/GUIDE.md)
+**[🔌 Install Manna in one click](https://kasosolav.github.io/manna/#install)** · **[⬇️ Download v1.0](https://github.com/kasosolav/manna/releases/latest)** · [Screens](#-screens) · [Parts](#-everything-you-need-to-buy) · [Build it](#-build-it-in-5-steps) · [Buttons](#-one-button) · [Full guide](docs/GUIDE.md)
 
 </div>
 
@@ -94,7 +94,7 @@ That is what this little device is for: **daily bread from God's Word**. A small
 
 1. **Get the parts** above. The board works on USB power alone, so you can start without the battery.
 2. **Plug the board into your computer** with the USB-C cable. On Windows, install the [CP210x driver](https://www.silabs.com/developer-tools/usb-to-uart-bridge-vcp-drivers) if no COM port appears.
-3. **Flash the firmware and the Bible.** The easiest way needs only the Chrome browser, see [Guide → Flash](docs/GUIDE.md#3-flash-manna).
+3. **Install Manna:** open **[kasosolav.github.io/manna](https://kasosolav.github.io/manna/#install)** in Chrome or Edge and click **Install Manna**. That's it.
 4. **Press the button.** You see the Manna menu. Double click **Bible** and choose a book.
 5. **Put it in the case** and connect the battery (optional).
 

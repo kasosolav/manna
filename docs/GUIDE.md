@@ -46,7 +46,15 @@ You put **two files** on the board. Download both from the **[latest Manna relea
 
 > ⚠️ This erases what was on the board before.
 
-### Option A: in the browser (easiest, nothing to install)
+### Easiest: one click on the Manna website
+
+1. Plug the board in with a USB-C **data** cable.
+2. Open **[kasosolav.github.io/manna](https://kasosolav.github.io/manna/#install)** in **Chrome** or **Edge** on a computer.
+3. Click **Install Manna**, pick the board (often `CP2102` or `USB to UART`), click **Install**, and wait about a minute.
+
+That's all. The options below are only needed if the website doesn't work for you.
+
+### Option A: Espressif's web flasher (manual)
 
 Works in **Chrome** or **Edge** on a computer.
 
