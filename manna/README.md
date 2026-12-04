@@ -13,11 +13,14 @@ The whole Bible on a small paper-like screen: no apps, no notifications, no dist
 ![Screen](https://img.shields.io/badge/screen-2.13%22%20e--ink-444)
 ![Status](https://img.shields.io/badge/status-working%20prototype-2f855a)
 
-[Screens](#-screens) · [Parts](#-what-you-need) · [Build it](#-build-it-in-5-steps) · [Buttons](#-one-button) · [Full guide](docs/GUIDE.md)
+[Screens](#-screens) · [Parts](#-everything-you-need-to-buy) · [Build it](#-build-it-in-5-steps) · [Buttons](#-one-button) · [Full guide](docs/GUIDE.md)
 
 </div>
 
 > **Based on [Paul Lagier's Pala One e-reader](https://github.com/PaulLagier/pala-one-firmware)**, his firmware 2.1 and his 3D printed case, used with his permission. Thank you, Paul! 🙏
+
+
+<p align="center"><img src="docs/images/manna-photo.jpg" alt="Manna: the e-ink Bible reader in its clear case, showing the handwritten Manna sleep screen" width="720"></p>
 
 ## 🍞 Why the name Manna?
 
@@ -62,16 +65,29 @@ That is what this little device is for: **daily bread from God's Word**. A small
 
 <sub>The screens are drawn from the real firmware layout. Device photo: concept mockup.</sub>
 
-## 🧰 What you need
+## 🛒 Everything you need to buy
 
-| Part | Notes | Approx. price |
-|---|---|---|
-| **Heltec Wireless Paper V1.2** | ESP32-S3 with a 2.13" e-ink screen (250 × 122). Any LoRa band, the radio is not used. [heltec.org](https://heltec.org/project/wireless-paper/) | ~$20 |
-| **LiPo battery 3.7 V, size 583460, ~1500 mAh** | Must have a **JST-SH 1.25 mm** 2-pin plug (a spare plug comes with the board). | ~$5 |
-| **USB-C cable** | Must carry **data**, not only charge. | – |
-| **3D printed case** *(optional)* | Files are in the [`case`](case) folder (5 parts, `.3mf`). Clear filament with an orange button looks like the photos. | filament |
+### The parts
 
-> ⚠️ **Check the battery plug before connecting.** Many batteries come with a bigger JST-PH 2.0 mm plug, and the red/black wires are not always in the same order. Red must go to **+** on the board. Wrong polarity can destroy the board.
+| # | Part | What exactly to look for | Approx. price |
+|---|---|---|---|
+| 1 | **Heltec Wireless Paper** (V1.2) | ESP32-S3 board with a 2.13" e-ink screen (250 × 122). Any LoRa band is fine (the radio is not used). Sold by Heltec ([heltec.org](https://heltec.org/project/wireless-paper/)) and its official AliExpress store, and by electronics shops. A spare SH 1.25 battery plug comes in the box. | ~$17–20 |
+| 2 | **LiPo battery** | 3.7 V, size **583460** (62 × 34 × 5.8 mm), about **1500 mAh**. Best: one that already has a **JST-SH 1.25 mm 2-pin** plug. Backup size: 503450. | ~$5 |
+| 3 | **USB-C cable** | A **data** cable (some cheap cables only charge, and the computer won't see the board). | ~$3 |
+| 4 | **3D printed case** | Print the 5 parts in [`case/V2.0`](case/V2.0) yourself, or send the files to a print service. Clear filament, plus a little orange for the button cap, looks like the photos. | filament, or a print service |
+
+**Total for the parts: about $25–30**, plus printing. Prices change; check the shop.
+
+### Tools
+
+| Tool | Needed? |
+|---|---|
+| A computer with **Chrome or Edge** | ✅ Always, to put Manna on the board |
+| **Soldering iron**, solder, **heat-shrink** tube, wire cutter | Only if your battery's plug doesn't fit (see below) |
+| **Multimeter** | Recommended when you change a battery plug, to check + and − |
+| Small screwdriver / tweezers | Helpful when you put it in the case |
+
+> ⚠️ **Check the battery plug before connecting.** Many batteries come with a bigger **JST-PH 2.0 mm** plug, and the red/black wires are not always in the same order. **Red must go to + on the board.** Wrong polarity can destroy the board. If the plug is wrong, solder the spare SH 1.25 plug from the board's box onto the battery wires, red to red, black to black, one wire at a time.
 
 ## 🚀 Build it in 5 steps
 
