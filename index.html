@@ -261,6 +261,12 @@ code { font-size: 0.95em; background: var(--color-paper-3); padding: 0.1em 0.35e
 .build__step p + p, .build__step p + ul, .build__step ul + p { margin-top: var(--space-sm); }
 .build__step ul { margin: var(--space-sm) 0 0; padding-left: var(--space-lg); }
 .build__warn { margin-top: var(--space-md); padding: var(--space-md) var(--space-lg); border-left: 3px solid var(--color-ink); background: var(--color-paper-2); }
+/* ---------- Case versions ---------- */
+.versions { margin-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule-strong); }
+.versions__row { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 6fr) minmax(0, 2fr); gap: var(--space-md); padding-block: var(--space-sm); border-bottom: var(--rule-hair) solid var(--color-rule); align-items: baseline; }
+.versions__head { font-size: var(--text-xs); color: var(--color-muted); }
+.versions__row .tag { margin-left: var(--space-2xs); }
+@media (max-width: 40rem) { .versions__row { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); } .versions__head { display: none; } }
 /* ---------- FAQ ---------- */
 .faq details { border-bottom: var(--rule-hair) solid var(--color-rule); padding-block: var(--space-lg); }
 .faq details:first-child { border-top: var(--rule-hair) solid var(--color-rule-strong); }
@@ -382,8 +388,8 @@ code { font-size: 0.95em; background: var(--color-paper-3); padding: 0.1em 0.35e
             </li>
             <li class="kit__item" data-part="case">
               <span class="kit__verb">Print</span>
-              <strong>The case, 5 parts</strong>
-              <span>Front, back, spacer plate, button plunger, button cap</span>
+              <strong>The case, 5 parts (version 2.0)</strong>
+              <span>Front, back, spacer plate, button plunger, button cap. Version 1.0 also available.</span>
               <span class="kit__price"><a href="https://github.com/kasosolav/manna/tree/manna/case/V2.0">case files</a></span>
             </li>
             <li class="kit__total"><span>Total for the parts</span><strong>about $25 to $30</strong></li>
@@ -423,7 +429,13 @@ code { font-size: 0.95em; background: var(--color-paper-3); padding: 0.1em 0.35e
         <div class="build__step" data-reveal>
           <h3>Print the case</h3>
           <div>
-            <p>Print the five parts from the <a href="https://github.com/kasosolav/manna/tree/manna/case/V2.0">case files</a>: front housing, back housing, spacer plate, button plunger and button cap. The <code>.3mf</code> files open in Bambu Studio, PrusaSlicer, Cura and OrcaSlicer.</p>
+            <p>Print the five parts: front housing, back housing, spacer plate, button plunger and button cap. The <code>.3mf</code> files open in Bambu Studio, PrusaSlicer, Cura and OrcaSlicer.</p>
+            <div class="versions" role="table" aria-label="Case versions">
+              <div class="versions__row versions__head" role="row"><span role="columnheader">Version</span><span role="columnheader">What it is</span><span role="columnheader">Files</span></div>
+              <div class="versions__row" role="row"><span role="cell"><strong>2.0</strong> <span class="tag tag--on">Recommended</span></span><span role="cell">The newest case. Redesigned, more detailed front and back housings (front 82.7 &times; 40.7 mm, back 88.6 &times; 40.7 mm).</span><span role="cell"><a href="https://github.com/kasosolav/manna/tree/manna/case/V2.0">case/V2.0</a></span></div>
+              <div class="versions__row" role="row"><span role="cell"><strong>1.0</strong></span><span role="cell">The first case, simpler housings (77.7 &times; 40.7 mm). Kept for reference.</span><span role="cell"><a href="https://github.com/kasosolav/manna/tree/manna/case/V1.0">case/V1.0</a></span></div>
+            </div>
+            <p class="note">Both versions use the same spacer plate, button plunger and button cap, and the same 583460 battery. Print one version, all five parts from the same folder. The 3D view above shows version 1.0.</p>
             <p>Clear filament with an orange button cap looks like the photos. No printer? A local print service can print the files for you.</p>
           </div>
         </div>
@@ -558,6 +570,10 @@ code { font-size: 0.95em; background: var(--color-paper-3); padding: 0.1em 0.35e
         <details>
           <summary>Will reinstalling delete my bookmarks?</summary>
           <p>No. Installing replaces the program and the books. Your reading places and bookmarks stay, unless you choose to erase the device.</p>
+        </details>
+        <details>
+          <summary>Which case version should I print?</summary>
+          <p>Version 2.0, the newest. It has redesigned front and back housings; the spacer plate, button plunger and button cap are the same in both versions. Version 1.0 is the first design, kept for reference. Print all five parts from one version's folder.</p>
         </details>
         <details>
           <summary>Does it cost anything?</summary>
