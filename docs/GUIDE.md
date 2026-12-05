@@ -100,6 +100,13 @@ The first time you open a big book (Psalms, Isaiah, Jeremiah), the board needs a
 
 The files are in [`case/V2.0`](../case/V2.0) (newest, recommended). [`case/V1.0`](../case/V1.0) is the older version.
 
+| Version | Difference |
+|---|---|
+| **2.0** (recommended) | Redesigned, more detailed front and back housings (front 82.7 × 40.7 mm, back 88.6 × 40.7 mm) |
+| **1.0** | First design, simpler housings (77.7 × 40.7 mm); kept for reference |
+
+The spacer plate, button plunger and button cap are the same in both. Print all five parts from **one** version's folder.
+
 | File | Part | Print |
 |---|---|---|
 | `ereader_front_housing.3mf` | front of the case (screen side) | 1× |

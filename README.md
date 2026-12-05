@@ -77,6 +77,15 @@ That is what this little device is for: **daily bread from God's Word**. A small
 | 3 | **USB-C cable** | A **data** cable (some cheap cables only charge, and the computer won't see the board). | ~$3 |
 | 4 | **3D printed case** | Print the 5 parts in [`case/V2.0`](case/V2.0) yourself, or send the files to a print service. Clear filament, plus a little orange for the button cap, looks like the photos. | filament, or a print service |
 
+### Case versions
+
+| Version | What it is | Files |
+|---|---|---|
+| **2.0** (recommended) | The newest case. Redesigned, more detailed front and back housings (front 82.7 × 40.7 mm, back 88.6 × 40.7 mm). | [`case/V2.0`](case/V2.0) |
+| **1.0** | The first case, simpler housings (77.7 × 40.7 mm). Kept for reference. | [`case/V1.0`](case/V1.0) |
+
+Both versions have the same 5 parts (front housing, back housing, spacer plate, button plunger, button cap); the spacer plate, plunger and button cap are identical. Print **all five parts from one version's folder**. Both fit the same 583460 battery.
+
 **Total for the parts: about $25–30**, plus printing. Prices change; check the shop.
 
 ### Tools
