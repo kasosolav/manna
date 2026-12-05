@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Manna, the one-button e-ink Bible reader</title>
-<meta name="description" content="Manna is a one-button e-ink Bible reader with the whole Bible built in. Install it on a Heltec Wireless Paper from your browser.">
+<meta name="description" content="Manna is a DIY one-button e-ink Bible reader: buy a Heltec Wireless Paper board and a battery, 3D-print the case, and install the whole Bible in one click.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta name="theme-color" content="#141414">
@@ -14,7 +14,7 @@
 <meta name="author" content="Kaso Solav">
 <meta name="copyright" content="© 2026 Kaso Solav">
 <meta property="og:title" content="Manna, the one-button e-ink Bible reader">
-<meta property="og:description" content="The whole Bible on a quiet e-ink screen, with one button. Build your own and install it in one click.">
+<meta property="og:description" content="Build your own one-button e-ink Bible reader: a $25 board, a battery and a 3D-printed case. Install the whole Bible in one click.">
 <meta property="og:url" content="https://kasosolav.github.io/manna/">
 <meta property="og:image" content="https://kasosolav.github.io/manna/assets/og-manna.jpg">
 <meta property="og:image:width" content="1200">
@@ -22,7 +22,7 @@
 <meta property="og:image:alt" content="Manna, a small e-ink reader in a clear case, showing the handwritten word Manna.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Manna, the one-button e-ink Bible reader">
-<meta name="twitter:description" content="The whole Bible on a quiet e-ink screen, with one button.">
+<meta name="twitter:description" content="Build your own one-button e-ink Bible reader: a $25 board, a battery and a 3D-printed case.">
 <meta name="twitter:image" content="https://kasosolav.github.io/manna/assets/og-manna.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -263,6 +263,34 @@ code { font-size: 0.95em; background: var(--color-paper-3); padding: 0.1em 0.35e
 .faq summary { cursor: pointer; font: 700 var(--text-lg)/1.3 var(--font-display); letter-spacing: -0.02em; color: var(--color-ink); list-style-position: outside; }
 .faq details p { margin-top: var(--space-sm); max-width: 62ch; }
 @media (max-width: 60rem) { .build__step { grid-template-columns: minmax(0, 1fr); gap: var(--space-sm); } }
+
+/* ---------- Hero tag ---------- */
+.hero__tag { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-lg); }
+
+/* ---------- The kit (3D) ---------- */
+.kit { padding-bottom: 0; }
+.kit__track { position: relative; }
+.kit__stage { padding-bottom: var(--space-2xl); }
+.kit__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-xl); align-items: center; }
+.kit__viewport { position: relative; aspect-ratio: 4 / 3; border-radius: var(--radius-card); background: var(--color-paper-2); border: var(--rule-hair) solid var(--color-rule); overflow: hidden; }
+.kit__canvas, .kit__fallback { position: absolute; inset: 0; width: 100%; height: 100%; }
+.kit__fallback { object-fit: contain; }
+.kit--3d .kit__fallback { opacity: 0; }
+.kit__labels { position: absolute; inset: 0; pointer-events: none; }
+.kit__label { position: absolute; transform: translate(-50%, -100%); padding: var(--space-2xs) var(--space-sm); border-radius: var(--radius-pill); background: var(--color-ink); color: var(--color-paper); font-size: var(--text-xs); font-weight: 600; white-space: nowrap; transition: opacity var(--dur-short) var(--ease-out); }
+.kit__list { margin: 0; padding: 0; list-style: none; border-top: var(--rule-hair) solid var(--color-rule-strong); }
+.kit__item { display: grid; gap: 2px; padding-block: var(--space-md); border-bottom: var(--rule-hair) solid var(--color-rule); transition: opacity var(--dur-short) var(--ease-out); }
+.kit__item strong { font: 700 var(--text-lg)/1.2 var(--font-display); letter-spacing: -0.02em; color: var(--color-ink); }
+.kit__verb { justify-self: start; padding: 0 var(--space-sm); border-radius: var(--radius-pill); box-shadow: inset 0 0 0 var(--rule-hair) var(--color-ink); font-size: var(--text-xs); font-weight: 600; color: var(--color-ink); }
+.kit__price { font-weight: 600; color: var(--color-ink); }
+.kit__total { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-md); padding-block: var(--space-lg); }
+.kit__total strong { font: 700 var(--text-xl)/1 var(--font-display); letter-spacing: -0.03em; color: var(--color-ink); }
+.kit__item.is-dim { opacity: 0.35; }
+@media (min-width: 60rem) and (prefers-reduced-motion: no-preference) {
+  .kit--3d .kit__track { height: 240vh; }
+  .kit--3d .kit__stage { position: sticky; top: 0; min-height: 100vh; display: grid; align-items: center; padding-block: var(--space-xl); }
+}
+@media (max-width: 60rem) { .kit__grid { grid-template-columns: minmax(0, 1fr); } }
 </style>
 </head>
 <body>
@@ -273,10 +301,11 @@ code { font-size: 0.95em; background: var(--color-paper-3); padding: 0.1em 0.35e
     <a class="wordmark" href="#top">Manna</a>
     <nav class="nav__links" aria-label="Main">
       <a href="#why">Why Manna</a>
-      <a href="#parts">What to buy</a>
-      <a href="#build">Build it</a>
+      <a href="#kit">What you need</a>
+      <a href="#build">Steps</a>
+      <a href="#install">Install</a>
       <a href="#faq">FAQ</a>
-      <a class="btn btn--primary" href="#install">Install Manna</a>
+      <a class="btn btn--primary" href="#kit">Build it</a>
     </nav>
   </div>
 </header>
@@ -286,11 +315,12 @@ code { font-size: 0.95em; background: var(--color-paper-3); padding: 0.1em 0.35e
   <section class="hero" aria-labelledby="hero-title">
     <div class="wrap">
       <div>
+        <p class="hero__tag"><span class="tag tag--on">DIY project</span> <span class="note">Build it yourself in an afternoon</span></p>
         <h1 id="hero-title">Daily bread, on paper.</h1>
-        <p class="hero__lead">The whole Bible on a quiet e‑ink screen, with one button.</p>
+        <p class="hero__lead">Build your own e‑ink Bible reader: a $25 board, a battery and a 3D‑printed case.</p>
         <div class="hero__actions">
-          <a class="btn btn--primary" href="#install">Install Manna</a>
-          <a class="btn" href="#button">See how it works</a>
+          <a class="btn btn--primary" href="#kit">Start building</a>
+          <a class="btn" href="#install">Install Manna</a>
         </div>
       </div>
       <figure class="device">
@@ -310,101 +340,45 @@ code { font-size: 0.95em; background: var(--color-paper-3); padding: 0.1em 0.35e
     </div>
   </section>
 
-  <!-- Why Manna: scripture in the book serif, on the one ink band -->
-  <section class="band band--ink" id="why" aria-labelledby="why-title">
-    <div class="wrap why">
-      <h2 id="why-title" data-reveal>Why the name Manna?</h2>
-      <div>
-        <blockquote class="verse" data-reveal>
-          Then the LORD said to Moses, “Behold, I will rain bread from the sky for you, and the people shall go out and gather a day’s portion every day …
-          <cite>Exodus 16:4 (WEBBE)</cite>
-        </blockquote>
-        <blockquote class="verse" data-reveal>
-          … man does not live by bread only, but man lives by every word that proceeds out of the LORD’s mouth.
-          <cite>Deuteronomy 8:3 (WEBBE)</cite>
-        </blockquote>
-        <p class="why__close" data-reveal>A small, quiet reader you pick up every day, with nothing on it but Scripture.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- One button -->
-  <section id="button" aria-labelledby="button-title">
+  <!-- The kit: the real case parts in 3D, exploded; they assemble as you scroll -->
+  <section class="kit" id="kit" aria-labelledby="kit-title">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="button-title" data-reveal>One button does everything.</h2>
-        <p data-reveal>No touch screen, no apps. Press it the way you need.</p>
-      </div>
-      <div class="press">
-        <div class="press__item" data-reveal><div class="press__key" aria-hidden="true"></div><h3>Click</h3><p>Next page, or the next book in the list.</p></div>
-        <div class="press__item" data-reveal><div class="press__key" aria-hidden="true"></div><h3>Double click</h3><p>Open a book, a chapter or a verse.</p></div>
-        <div class="press__item" data-reveal><div class="press__key" aria-hidden="true"></div><h3>Hold</h3><p>Save a bookmark, or scroll the list fast.</p></div>
+        <h2 id="kit-title">Three parts and an afternoon.</h2>
+        <p>Buy a board and a battery, print the case, put them together. That is the whole build.</p>
       </div>
     </div>
-  </section>
-
-  <!-- Install: one click with ESP Web Tools -->
-  <section class="band" id="install" aria-labelledby="install-title">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="install-title" data-reveal>Install Manna in one click.</h2>
-        <p data-reveal>Right from this page, in Chrome or Edge. Nothing to download.</p>
-      </div>
-      <div class="install">
-        <div class="install__cta">
-          <esp-web-install-button manifest="manifest.json">
-            <button class="btn btn--primary" slot="activate">Install Manna</button>
-            <div slot="unsupported" class="install__warn">
-              <strong>This browser can't install Manna.</strong>
-              <p>Open this page in <strong>Chrome</strong> or <strong>Edge</strong> on a computer. Phones, Safari and Firefox can't talk to the board.</p>
-            </div>
-            <div slot="not-allowed" class="install__warn">
-              <strong>Open this page over https.</strong>
-              <p>The installer only works on a secure page.</p>
-            </div>
-          </esp-web-install-button>
-          <p class="note">Manna v1.0: the program and the whole Bible, about 1 minute.</p>
-        </div>
-        <div>
-          <ol class="steps">
-            <li><p><strong>Plug the board into your computer</strong> with a USB-C <em>data</em> cable.</p></li>
-            <li><p>Click <strong>Install Manna</strong> and pick the board in the list (often called <code>CP2102</code> or <code>USB to UART</code>).</p></li>
-            <li><p>Click <strong>Install</strong>. On a first install, say yes to erasing the device.</p></li>
-            <li><p>When it's done, unplug and plug in the board. The Manna menu appears.</p></li>
-          </ol>
-          <div class="help">
-            <details>
-              <summary>The board doesn't appear in the list</summary>
-              <ul>
-                <li>Try another USB-C cable: some only charge.</li>
-                <li><strong>Windows:</strong> install the <a href="https://www.silabs.com/developer-tools/usb-to-uart-bridge-vcp-drivers">CP210x driver</a> (Downloads, then CP210x Windows Drivers, then right-click <code>silabser.inf</code> and choose Install), and plug the board in again.</li>
-                <li>Close other programs using the board, like Arduino's Serial Monitor.</li>
-              </ul>
-            </details>
-            <details>
-              <summary>Does it delete what's on the board?</summary>
-              <p>It replaces the program and all books. Reading places and bookmarks stay, unless you choose to erase the device.</p>
-            </details>
+    <div class="kit__track">
+      <div class="kit__stage">
+        <div class="wrap kit__grid">
+          <div class="kit__viewport" aria-hidden="true">
+            <canvas class="kit__canvas"></canvas>
+            <img class="kit__fallback" src="assets/kit-exploded.png" width="1200" height="900" alt="">
+            <div class="kit__labels"></div>
           </div>
+          <ol class="kit__list">
+            <li class="kit__item" data-part="board">
+              <span class="kit__verb">Buy</span>
+              <strong>Heltec Wireless Paper (V1.2)</strong>
+              <span>ESP32-S3 board with a 2.13" e-ink screen</span>
+              <span class="kit__price">about $17 to $20</span>
+            </li>
+            <li class="kit__item" data-part="battery">
+              <span class="kit__verb">Buy</span>
+              <strong>LiPo battery 583460</strong>
+              <span>3.7 V, about 1500 mAh, JST-SH 1.25 mm plug</span>
+              <span class="kit__price">about $5</span>
+            </li>
+            <li class="kit__item" data-part="case">
+              <span class="kit__verb">Print</span>
+              <strong>The case, 5 parts</strong>
+              <span>Front, back, spacer plate, button plunger, button cap</span>
+              <span class="kit__price"><a href="https://github.com/kasosolav/manna/tree/manna/case/V2.0">case files</a></span>
+            </li>
+            <li class="kit__total"><span>Total for the parts</span><strong>about $25 to $30</strong></li>
+          </ol>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- What to buy -->
-  <section id="parts" aria-labelledby="parts-title">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="parts-title" data-reveal>What you need to buy.</h2>
-        <p data-reveal>About $25 to $30 for the parts, plus a 3D printed case. Prices change; check the shop.</p>
-      </div>
-      <div class="parts">
-        <div class="parts__row" data-reveal><strong>Heltec Wireless Paper (V1.2)</strong><span>ESP32-S3 board with a 2.13" e-ink screen. Any LoRa band.</span><span class="parts__price">about $17 to $20</span></div>
-        <div class="parts__row" data-reveal><strong>LiPo battery 583460</strong><span>3.7 V, about 1500 mAh, with a JST-SH 1.25 mm 2-pin plug.</span><span class="parts__price">about $5</span></div>
-        <div class="parts__row" data-reveal><strong>USB-C data cable</strong><span>One that carries data, not only charge.</span><span class="parts__price">about $3</span></div>
-        <div class="parts__row" data-reveal><strong>3D printed case</strong><span>5 parts, files on <a href="https://github.com/kasosolav/manna/tree/manna/case">GitHub</a>. Clear filament, orange button.</span><span class="parts__price">filament</span></div>
-      </div>
-      <p class="note" style="margin-top: var(--space-lg)">Check the battery's plug and wires before connecting: red must go to + on the board. The full guide is on <a href="https://github.com/kasosolav/manna">GitHub</a>.</p>
     </div>
   </section>
 
@@ -418,7 +392,7 @@ code { font-size: 0.95em; background: var(--color-paper-3); padding: 0.1em 0.35e
       <div class="build">
         <div class="build__step" data-reveal>
           <h3>Get the parts</h3>
-          <div><p>The board, a 583460 battery, a USB-C data cable and the printed case. See <a href="#parts">what to buy</a>.</p></div>
+          <div><p>The board, a 583460 battery, a USB-C data cable and the printed case. See <a href="#kit">what you need</a>.</p></div>
         </div>
         <div class="build__step" data-reveal>
           <h3>Install Manna</h3>
@@ -453,6 +427,87 @@ code { font-size: 0.95em; background: var(--color-paper-3); padding: 0.1em 0.35e
           <h3>Charge and read</h3>
           <div><p>Charge it with USB-C. Press the button once: the Manna menu appears. Double click <strong>Bible</strong>, choose a book, a chapter and a verse, and read.</p></div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Install: one click with ESP Web Tools -->
+  <section class="band" id="install" aria-labelledby="install-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="install-title" data-reveal>Put Manna on your board.</h2>
+        <p data-reveal>One click, right from this page, in Chrome or Edge. You need the Heltec Wireless Paper board plugged in.</p>
+      </div>
+      <div class="install">
+        <div class="install__cta">
+          <esp-web-install-button manifest="manifest.json">
+            <button class="btn btn--primary" slot="activate">Install Manna</button>
+            <div slot="unsupported" class="install__warn">
+              <strong>This browser can't install Manna.</strong>
+              <p>Open this page in <strong>Chrome</strong> or <strong>Edge</strong> on a computer. Phones, Safari and Firefox can't talk to the board.</p>
+            </div>
+            <div slot="not-allowed" class="install__warn">
+              <strong>Open this page over https.</strong>
+              <p>The installer only works on a secure page.</p>
+            </div>
+          </esp-web-install-button>
+          <p class="note">Needs a Heltec Wireless Paper (V1.2) connected by USB. Manna v1.0: the program and the whole Bible, about 1 minute.</p>
+        </div>
+        <div>
+          <ol class="steps">
+            <li><p><strong>Plug the board into your computer</strong> with a USB-C <em>data</em> cable.</p></li>
+            <li><p>Click <strong>Install Manna</strong> and pick the board in the list (often called <code>CP2102</code> or <code>USB to UART</code>).</p></li>
+            <li><p>Click <strong>Install</strong>. On a first install, say yes to erasing the device.</p></li>
+            <li><p>When it's done, unplug and plug in the board. The Manna menu appears.</p></li>
+          </ol>
+          <div class="help">
+            <details>
+              <summary>The board doesn't appear in the list</summary>
+              <ul>
+                <li>Try another USB-C cable: some only charge.</li>
+                <li><strong>Windows:</strong> install the <a href="https://www.silabs.com/developer-tools/usb-to-uart-bridge-vcp-drivers">CP210x driver</a> (Downloads, then CP210x Windows Drivers, then right-click <code>silabser.inf</code> and choose Install), and plug the board in again.</li>
+                <li>Close other programs using the board, like Arduino's Serial Monitor.</li>
+              </ul>
+            </details>
+            <details>
+              <summary>Does it delete what's on the board?</summary>
+              <p>It replaces the program and all books. Reading places and bookmarks stay, unless you choose to erase the device.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Manna: scripture in the book serif, on the one ink band -->
+  <section class="band band--ink" id="why" aria-labelledby="why-title">
+    <div class="wrap why">
+      <h2 id="why-title" data-reveal>Why the name Manna?</h2>
+      <div>
+        <blockquote class="verse" data-reveal>
+          Then the LORD said to Moses, “Behold, I will rain bread from the sky for you, and the people shall go out and gather a day’s portion every day …
+          <cite>Exodus 16:4 (WEBBE)</cite>
+        </blockquote>
+        <blockquote class="verse" data-reveal>
+          … man does not live by bread only, but man lives by every word that proceeds out of the LORD’s mouth.
+          <cite>Deuteronomy 8:3 (WEBBE)</cite>
+        </blockquote>
+        <p class="why__close" data-reveal>A small, quiet reader you pick up every day, with nothing on it but Scripture.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- One button -->
+  <section id="button" aria-labelledby="button-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="button-title" data-reveal>One button does everything.</h2>
+        <p data-reveal>No touch screen, no apps. Press it the way you need.</p>
+      </div>
+      <div class="press">
+        <div class="press__item" data-reveal><div class="press__key" aria-hidden="true"></div><h3>Click</h3><p>Next page, or the next book in the list.</p></div>
+        <div class="press__item" data-reveal><div class="press__key" aria-hidden="true"></div><h3>Double click</h3><p>Open a book, a chapter or a verse.</p></div>
+        <div class="press__item" data-reveal><div class="press__key" aria-hidden="true"></div><h3>Hold</h3><p>Save a bookmark, or scroll the list fast.</p></div>
       </div>
     </div>
   </section>
@@ -544,6 +599,117 @@ code { font-size: 0.95em; background: var(--color-paper-3); padding: 0.1em 0.35e
   setInterval(next, 3600);
   var demo = document.getElementById('refresh-demo');
   if (demo) demo.addEventListener('click', next);
+})();
+</script>
+
+<script type="module">
+// The kit: the real case parts (from the case's 3D model), plus the board and battery at their real sizes.
+// Scroll assembles them; reduced motion, small screens and no WebGL keep the still picture.
+const section = document.querySelector('.kit');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+(async () => {
+  let THREE;
+  try { THREE = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js'); } catch (e) { return; }
+  const canvas = section.querySelector('.kit__canvas');
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); } catch (e) { return; }
+  const parts = await fetch('assets/case.json').then(r => r.json()).catch(() => null);
+  if (!parts) return;
+  section.classList.add('kit--3d');
+
+  const css = getComputedStyle(document.documentElement);
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(30, 4 / 3, 1, 2000);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x9a9a9a, 2.2));
+  const key = new THREE.DirectionalLight(0xffffff, 2.4); key.position.set(-60, 80, 160); scene.add(key);
+
+  const b64 = (s, T) => { const bin = atob(s); const u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return new T(u.buffer); };
+  const edgeMat = new THREE.LineBasicMaterial({ color: 0x141414 });
+  const caseMat = new THREE.MeshStandardMaterial({ color: 0xf2f2f2, roughness: 0.35, metalness: 0, transparent: true, opacity: 0.72 });
+  const capMat = new THREE.MeshStandardMaterial({ color: 0x1c1c1c, roughness: 0.5 });
+  const group = new THREE.Group(); scene.add(group);
+  const centre = new THREE.Vector3(0, -109, 13.75);
+
+  function addMesh(geo, mat, edges = true) {
+    const mesh = new THREE.Mesh(geo, mat);
+    const obj = new THREE.Group(); obj.add(mesh);
+    if (edges) obj.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo, 28), edgeMat));
+    group.add(obj); return obj;
+  }
+  // Case parts from the model: 0 cap, 1 back, 2 front, 3 plunger, 4 spacer
+  const roles = { 0: 'cap', 1: 'back', 2: 'front', 3: 'plunger', 4: 'spacer' };
+  const objs = {};
+  parts.forEach(p => {
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(b64(p.p, Float32Array), 3));
+    if (p.n) g.setAttribute('normal', new THREE.BufferAttribute(b64(p.n, Float32Array), 3)); else g.computeVertexNormals();
+    g.setIndex(new THREE.BufferAttribute(b64(p.idx, Uint32Array), 1));
+    g.translate(-centre.x, -centre.y, -centre.z);
+    objs[roles[p.i]] = addMesh(g, roles[p.i] === 'cap' ? capMat : caseMat);
+  });
+  // Battery 583460: 60 x 34 x 5.8 mm
+  const bat = new THREE.BoxGeometry(60, 34, 5.8); bat.translate(0, 0, 10.4 - centre.z);
+  objs.battery = addMesh(bat, new THREE.MeshStandardMaterial({ color: 0xbdbdbd, roughness: 0.3, metalness: 0.4 }));
+  // Board with its e-ink module showing the real Manna screen
+  const board = new THREE.Group();
+  const pcb = new THREE.BoxGeometry(68, 31, 1.2); pcb.translate(0, 0, 19.6 - centre.z);
+  board.add(new THREE.Mesh(pcb, new THREE.MeshStandardMaterial({ color: 0x2b2b2b, roughness: 0.6 })));
+  board.add(new THREE.LineSegments(new THREE.EdgesGeometry(pcb), edgeMat));
+  const tex = new THREE.TextureLoader().load('assets/screen-sleep.png'); tex.colorSpace = THREE.SRGBColorSpace;
+  const panel = new THREE.BoxGeometry(59, 29, 1); panel.translate(0, 0, 20.7 - centre.z);
+  board.add(new THREE.Mesh(panel, new THREE.MeshStandardMaterial({ color: 0xe6e6e6, roughness: 0.9 })));
+  const face = new THREE.PlaneGeometry(48.5, 23.7); face.translate(0, 0, 21.22 - centre.z);
+  board.add(new THREE.Mesh(face, new THREE.MeshBasicMaterial({ map: tex })));
+  group.add(board); objs.board = board;
+
+  // Exploded offsets (mm): back at the bottom, front on top, button up and out
+  const explode = { back: [0, 0, -46], battery: [0, 0, -26], spacer: [0, 0, -8], board: [0, 0, 12], front: [0, 0, 32], plunger: [0, 14, 40], cap: [0, 26, 44] };
+  const labels = [
+    { part: 'board', text: 'Buy: Heltec Wireless Paper', at: [30, 10, 22] },
+    { part: 'battery', text: 'Buy: battery 583460', at: [30, -10, 11] },
+    { part: 'case', text: 'Print: the case, 5 parts', obj: 'back', at: [-30, -16, 6] },
+  ];
+  const labelLayer = section.querySelector('.kit__labels');
+  labels.forEach(l => { l.el = document.createElement('span'); l.el.className = 'kit__label'; l.el.textContent = l.text; labelLayer.appendChild(l.el); });
+  const items = [...section.querySelectorAll('.kit__item')];
+
+  group.rotation.set(-0.95, 0, 0.5);
+  const viewport = section.querySelector('.kit__viewport');
+  function resize() {
+    const w = viewport.clientWidth, h = viewport.clientHeight;
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(w, h, false);
+    camera.aspect = w / h; camera.updateProjectionMatrix();
+    baseDist = 262 * Math.max(1, 1.25 / camera.aspect);
+  }
+  const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  let target = 1, current = 1, baseDist = 250;
+  function progress() {
+    if (reduce || innerWidth < 960) return 1;              // stay exploded: the parts are the message
+    const track = section.querySelector('.kit__track').getBoundingClientRect();
+    const span = track.height - innerHeight;
+    const p = Math.min(1, Math.max(0, -track.top / Math.max(1, span)));
+    return 1 - ease(Math.min(1, Math.max(0, (p - 0.15) / 0.7)));   // 1 = exploded, 0 = assembled
+  }
+  const v = new THREE.Vector3();
+  function frame() {
+    target = progress();
+    current += (target - current) * (reduce ? 1 : 0.12);
+    for (const [k, o] of Object.entries(objs)) { const e = explode[k] || [0, 0, 0]; o.position.set(e[0] * current, e[1] * current, e[2] * current); }
+    group.rotation.z = 0.5 + (reduce ? 0 : (1 - current) * 0.25);
+    camera.position.set(0, 0, baseDist - (1 - current) * 85);   // come closer as it assembles
+    renderer.render(scene, camera);
+    const w = viewport.clientWidth, h = viewport.clientHeight;
+    labels.forEach(l => {
+      const o = objs[l.obj || l.part];
+      v.set(l.at[0], l.at[1], l.at[2] - centre.z + (explode[l.obj || l.part] || [0, 0, 0])[2] * current).applyMatrix4(group.matrixWorld).project(camera);
+      l.el.style.left = ((v.x + 1) / 2 * w) + 'px'; l.el.style.top = ((1 - v.y) / 2 * h) + 'px';
+      l.el.style.opacity = current > 0.35 ? 1 : 0;
+    });
+    items.forEach(it => it.classList.toggle('is-dim', false));
+    requestAnimationFrame(frame);
+  }
+  resize(); addEventListener('resize', resize);
+  requestAnimationFrame(frame);
 })();
 </script>
 </body>

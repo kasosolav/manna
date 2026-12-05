@@ -1,3 +1,4 @@
 *.bin binary
 *.jpg binary
 *.png binary
+*.json text eol=lf
