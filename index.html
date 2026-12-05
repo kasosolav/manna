@@ -199,6 +199,8 @@ section { padding-block: var(--space-3xl); }
 .foot { border-top: var(--rule-hair) solid var(--color-rule-strong); padding-block: var(--space-xl); font-size: var(--text-sm); }
 .foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-md); }
 .foot__legal { display: grid; gap: var(--space-xs); max-width: 46rem; text-align: right; }
+.foot__links { display: flex; flex-wrap: wrap; gap: var(--space-lg); justify-content: flex-end; font-size: var(--text-sm); }
+@media (max-width: 60rem) { .foot__links { justify-content: flex-start; } }
 @media (max-width: 60rem) { .foot__legal { text-align: left; } }
 
 /* ---------- Motion (all optional, the page is complete without it) ---------- */
@@ -569,7 +571,8 @@ code { font-size: 0.95em; background: var(--color-paper-3); padding: 0.1em 0.35e
     <span class="wordmark">Manna</span>
     <div class="foot__legal">
       <p class="note"><strong>© 2026 Kaso Solav.</strong> Manna, its name, this website, its design and pictures, and the Manna tools. All rights reserved.</p>
-      <p class="note">The firmware is based on Paul Lagier's Pala One e-reader firmware. Scripture: World English Bible, British Edition, public domain. <a href="https://github.com/kasosolav/manna">Manna on GitHub</a></p>
+      <p class="note">The firmware is based on Paul Lagier's Pala One e-reader firmware. Scripture: World English Bible, British Edition, public domain.</p>
+      <p class="foot__links"><a href="https://github.com/kasosolav/manna">Manna on GitHub (fork)</a> <a href="https://github.com/PaulLagier/pala-one-firmware">Pala One on GitHub</a></p>
     </div>
   </div>
 </footer>
